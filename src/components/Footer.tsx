@@ -3,7 +3,16 @@
 import { Box, Container, Flex, HStack, Link, SimpleGrid, Text, VStack } from "@chakra-ui/react"
 import { LuGithub, LuInstagram, LuLinkedin, LuMail } from "react-icons/lu"
 import { OutSystemsIcon } from "@/components/OutSystemsIcon"
+import { Tooltip } from "@/components/ui/tooltip"
 import { portfolioData } from "@/data/portfolio"
+
+const socialLinks = [
+  { name: "GitHub", href: portfolioData.github, icon: LuGithub },
+  { name: "LinkedIn", href: portfolioData.linkedin, icon: LuLinkedin },
+  { name: "OutSystems", href: portfolioData.outsystems, icon: OutSystemsIcon },
+  { name: "Instagram", href: portfolioData.instagram, icon: LuInstagram },
+  { name: "Email", href: `mailto:${portfolioData.email}`, icon: LuMail },
+]
 
 export const Footer = () => {
   return (
@@ -23,21 +32,19 @@ export const Footer = () => {
               {portfolioData.about}
             </Text>
             <HStack gap={4}>
-              <Link href={portfolioData.github} target="_blank" color="whiteAlpha.600" _hover={{ color: "brand" }}>
-                <LuGithub size={20} />
-              </Link>
-              <Link href={portfolioData.linkedin} target="_blank" color="whiteAlpha.600" _hover={{ color: "brand" }}>
-                <LuLinkedin size={20} />
-              </Link>
-              <Link href={portfolioData.outsystems} target="_blank" aria-label="OutSystems" color="whiteAlpha.600" _hover={{ color: "brand" }}>
-                <OutSystemsIcon size={20} />
-              </Link>
-              <Link href={portfolioData.instagram} target="_blank" aria-label="Instagram" color="whiteAlpha.600" _hover={{ color: "brand" }}>
-                <LuInstagram size={20} />
-              </Link>
-              <Link href={`mailto:${portfolioData.email}`} aria-label="Email" color="whiteAlpha.600" _hover={{ color: "brand" }}>
-                <LuMail size={20} />
-              </Link>
+              {socialLinks.map(({ name, href, icon: SocialIcon }) => (
+                <Tooltip key={name} content={name} openDelay={150} showArrow>
+                  <Link
+                    href={href}
+                    target={href.startsWith("mailto:") ? undefined : "_blank"}
+                    aria-label={name}
+                    color="whiteAlpha.600"
+                    _hover={{ color: "brand" }}
+                  >
+                    <SocialIcon size={20} />
+                  </Link>
+                </Tooltip>
+              ))}
             </HStack>
           </VStack>
 

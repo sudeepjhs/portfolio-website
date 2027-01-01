@@ -6,6 +6,7 @@ import NextLink from "next/link"
 import { useEffect, useState } from "react"
 import { LuInstagram, LuLinkedin, LuMenu } from "react-icons/lu"
 import { OutSystemsIcon } from "@/components/OutSystemsIcon"
+import { Tooltip } from "@/components/ui/tooltip"
 import { portfolioData } from "@/data/portfolio"
 
 const socialLinks = [
@@ -126,20 +127,21 @@ export const Navbar = () => {
 
             <HStack gap={0} display={{ base: "none", lg: "flex" }}>
               {socialLinks.map(({ name, href, icon: SocialIcon }) => (
-                <Link
-                  key={name}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${name} (opens in a new tab)`}
-                  boxSize="11"
-                  justifyContent="center"
-                  color="foreground.muted"
-                  _hover={{ color: "brand" }}
-                  transition="color 0.2s"
-                >
-                  <SocialIcon size={20} />
-                </Link>
+                <Tooltip key={name} content={name} openDelay={150} showArrow>
+                  <Link
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${name} (opens in a new tab)`}
+                    boxSize="11"
+                    justifyContent="center"
+                    color="foreground.muted"
+                    _hover={{ color: "brand" }}
+                    transition="color 0.2s"
+                  >
+                    <SocialIcon size={20} />
+                  </Link>
+                </Tooltip>
               ))}
             </HStack>
 

@@ -256,12 +256,12 @@ export const portfolioData: PortfolioData = {
       tags: ["React.js", "TypeScript", "E-Signatures", "Automation"]
     },
     {
-      title: "Service Studio Widget Names",
+      title: "Service Studio Widget Names: Claude Code skill",
       personal: true,
       description:
-        "Agent skill for Claude Code that gives every new widget in OutSystems Service Studio a name based on its purpose, so AI-built screens stay easy to read.",
-      tags: ["Claude Code", "OutSystems", "MCP"],
-      link: { label: "View the code", href: "https://github.com/sudeepjhs/servicestudio-widget-names" }
+        "A skill that teaches Claude Code to name every new widget in OutSystems Service Studio by its purpose, so AI-built screens stay easy to read.",
+      tags: ["Agent skill", "Claude Code", "OutSystems", "MCP"],
+      link: { label: "View the skill", href: "https://github.com/sudeepjhs/servicestudio-widget-names" }
     },
     {
       title: "Live Wallpaper",
