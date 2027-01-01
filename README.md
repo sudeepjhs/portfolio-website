@@ -24,7 +24,7 @@ A high-performance, futuristic portfolio website built with **Next.js 16**, **Ch
 
 ### Prerequisites
 
--   Node.js 18+
+-   Node.js 20.9+
 -   pnpm 10+
 
 ### Installation
@@ -43,6 +43,22 @@ A high-performance, futuristic portfolio website built with **Next.js 16**, **Ch
     ```bash
     pnpm build
     ```
+
+4.  Serve the production build (runs `server.js`, on `PORT` or 3000):
+    ```bash
+    pnpm start
+    ```
+
+## 🌐 Deploying to cPanel
+
+`server.js` is the startup file for cPanel's **Setup Node.js App**. It always serves the production build.
+
+1.  Run `pnpm build` on your computer. Building on shared hosting can run out of memory.
+2.  Upload `.next` (without `.next/cache` and `.next/dev`), `public`, `server.js`, `package.json` and `next.config.ts` to the application root. Do not upload `node_modules`. `.next` is git-ignored, so a git deploy does not include it.
+3.  In **Setup Node.js App**, choose Node.js 20.9 or newer and set the startup file to `server.js`.
+4.  Click **Run NPM Install**, then **Restart**.
+
+To update the site, rebuild, replace `.next` and any other changed files, then restart. Run NPM Install again if `package.json` changed.
 
 ## 🎨 Design System
 
