@@ -3,7 +3,7 @@
 import { Box, Text } from "@chakra-ui/react"
 import { useEffect, useState } from "react"
 
-const roles = ["Full-stack developer", "OutSystems architect"]
+const roles = ["Full-stack developer", "OutSystems developer"]
 const HOLD_MS = 6000
 
 export const RoleTyper = () => {
