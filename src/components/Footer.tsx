@@ -2,6 +2,7 @@
 
 import { Box, Container, Flex, HStack, Link, SimpleGrid, Text, VStack } from "@chakra-ui/react"
 import { LuGithub, LuInstagram, LuLinkedin, LuMail } from "react-icons/lu"
+import { OutSystemsIcon } from "@/components/OutSystemsIcon"
 import { portfolioData } from "@/data/portfolio"
 
 export const Footer = () => {
@@ -27,6 +28,9 @@ export const Footer = () => {
               </Link>
               <Link href={portfolioData.linkedin} target="_blank" color="whiteAlpha.600" _hover={{ color: "brand" }}>
                 <LuLinkedin size={20} />
+              </Link>
+              <Link href={portfolioData.outsystems} target="_blank" aria-label="OutSystems" color="whiteAlpha.600" _hover={{ color: "brand" }}>
+                <OutSystemsIcon size={20} />
               </Link>
               <Link href={portfolioData.instagram} target="_blank" aria-label="Instagram" color="whiteAlpha.600" _hover={{ color: "brand" }}>
                 <LuInstagram size={20} />

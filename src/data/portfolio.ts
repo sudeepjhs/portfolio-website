@@ -32,6 +32,7 @@ export interface PortfolioData {
   linkedin: string;
   github: string;
   instagram: string;
+  outsystems: string;
   portfolio: string;
   about: string;
   skills: SkillCategory[];
@@ -59,6 +60,7 @@ export const portfolioData: PortfolioData = {
   linkedin: "https://linkedin.com/in/sudeepagarwaljhs",
   github: "https://github.com/sudeepjhs",
   instagram: "https://www.instagram.com/sudeepjhs/",
+  outsystems: "https://www.outsystems.com/profile/ud5adepwy1/overview",
   portfolio: "https://www.sudeepagarwal.dev/",
   about: `Full-Stack Developer with ${yearsOfExperience}+ years of experience architecting scalable React, Next.js, and Node.js applications — integrating GPT-4 and agentic AI into production workflows to automate recruitment, operations, and business management.`,
 
@@ -150,7 +152,7 @@ export const portfolioData: PortfolioData = {
         "Built Lean Expenses (v1 and v2) with offline mobile sync and generative AI OCR for receipts.",
         "Added passkey sign-in to OutSystems 11 and ODC with FIDO2.NET, and moved authentication from OAuth2 to OpenID Connect.",
         "Connected OutSystems to AWS EventBridge, Lambda, S3, SQS and SNS, with Firebase push notifications.",
-        "Received the Extra Mile, Everyday Hero, High Flyer and Top Performer awards."
+        "Received the Extra Mile, Everyday Hero, High Flyer, High Five and Top Performer awards."
       ]
     },
     {
@@ -207,9 +209,10 @@ export const portfolioData: PortfolioData = {
       description:
         "Implemented FIDO2.NET with OutSystems to deliver passwordless and MFA authentication via passkeys, eliminating password-based attack vectors.",
       tags: ["FIDO2", "WebAuthn", "OutSystems", ".NET"],
+      link: { label: "View on OutSystems Forge", href: "https://www.outsystems.com/forge/component-overview/17872/webauthn-fido2-lib" },
       caseStudy: {
         problem: "Password logins leave an app open to password-based attacks.",
-        built: "A FIDO2.NET integration for OutSystems that supports passkeys and multi-factor sign-in.",
+        built: "A FIDO2.NET integration for OutSystems that supports passkeys and multi-factor sign-in, published on OutSystems Forge for other developers.",
         result: "Users can sign in with a passkey, so there is no password to steal.",
         flow: ["Passkey", "WebAuthn", "FIDO2.NET", "OutSystems app"]
       }
@@ -253,6 +256,14 @@ export const portfolioData: PortfolioData = {
       tags: ["React.js", "TypeScript", "E-Signatures", "Automation"]
     },
     {
+      title: "Service Studio Widget Names",
+      personal: true,
+      description:
+        "Agent skill for Claude Code that gives every new widget in OutSystems Service Studio a name based on its purpose, so AI-built screens stay easy to read.",
+      tags: ["Claude Code", "OutSystems", "MCP"],
+      link: { label: "View the code", href: "https://github.com/sudeepjhs/servicestudio-widget-names" }
+    },
+    {
       title: "Live Wallpaper",
       personal: true,
       description:
@@ -294,11 +305,13 @@ export const portfolioData: PortfolioData = {
   languages: ["English (Fluent)", "Hindi (Native)"],
 
   certifications: [
+    "Claude Certified Developer – Foundations (Anthropic)",
     "OutSystems Architecture Specialist (O11 and ODC)",
     "OutSystems Agentic AI Specialist (ODC)",
     "OutSystems Security Specialist (O11 and ODC)",
     "OutSystems Front-end Developer Specialist (O11 and ODC)",
     "OutSystems Mobile Developer Specialist (O11 and ODC)",
+    "OutSystems Web Developer Specialist (O11)",
     "OutSystems Associate Developer (O11 and ODC)",
     "OutSystems Associate Reactive and Web Developer",
     "Gen AI Academy and Gen AI Academy 2.0 (Google and Hack2Skill)"

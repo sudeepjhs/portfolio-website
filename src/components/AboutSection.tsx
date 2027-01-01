@@ -75,7 +75,7 @@ export const AboutSection = () => {
             <AboutFeature
               icon={LuAward}
               title="Award Winning"
-              description="Extra Mile, Everyday Hero, High Flyer and Top Performer awards at Valantic LCS."
+              description="Extra Mile, Everyday Hero, High Flyer, High Five and Top Performer awards at Valantic LCS."
             />
             <Box
               p={6}

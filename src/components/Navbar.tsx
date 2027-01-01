@@ -4,7 +4,15 @@ import { Box, Container, Flex, HStack, IconButton, Link, Menu, Portal, Text } fr
 import { motion, useScroll, useTransform } from "framer-motion"
 import NextLink from "next/link"
 import { useEffect, useState } from "react"
-import { LuMenu } from "react-icons/lu"
+import { LuInstagram, LuLinkedin, LuMenu } from "react-icons/lu"
+import { OutSystemsIcon } from "@/components/OutSystemsIcon"
+import { portfolioData } from "@/data/portfolio"
+
+const socialLinks = [
+  { name: "LinkedIn", href: portfolioData.linkedin, icon: LuLinkedin },
+  { name: "OutSystems", href: portfolioData.outsystems, icon: OutSystemsIcon },
+  { name: "Instagram", href: portfolioData.instagram, icon: LuInstagram },
+]
 
 export const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false)
@@ -74,7 +82,7 @@ export const Navbar = () => {
             </Box>
           </Link>
 
-          <HStack gap={8} display={{ base: "none", md: "flex" }}>
+          <HStack gap={8} display={{ base: "none", lg: "flex" }}>
             {navLinks.map((link) => (
               <Link
                 as={NextLink}
@@ -116,10 +124,29 @@ export const Navbar = () => {
               </Box>
             </a>
 
+            <HStack gap={0} display={{ base: "none", lg: "flex" }}>
+              {socialLinks.map(({ name, href, icon: SocialIcon }) => (
+                <Link
+                  key={name}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${name} (opens in a new tab)`}
+                  boxSize="11"
+                  justifyContent="center"
+                  color="foreground.muted"
+                  _hover={{ color: "brand" }}
+                  transition="color 0.2s"
+                >
+                  <SocialIcon size={20} />
+                </Link>
+              ))}
+            </HStack>
+
             <Menu.Root positioning={{ placement: "bottom-end" }}>
               <Menu.Trigger asChild>
                 <IconButton
-                  display={{ base: "inline-flex", md: "none" }}
+                  display={{ base: "inline-flex", lg: "none" }}
                   aria-label="Open navigation menu"
                   variant="ghost"
                   color="white"
@@ -136,6 +163,14 @@ export const Navbar = () => {
                     {navLinks.map((link) => (
                       <Menu.Item key={link.name} value={link.name} minH="11" fontSize="md" asChild>
                         <NextLink href={link.href}>{link.name}</NextLink>
+                      </Menu.Item>
+                    ))}
+                    <Menu.Separator />
+                    {socialLinks.map(({ name, href, icon: SocialIcon }) => (
+                      <Menu.Item key={name} value={name} minH="11" fontSize="md" asChild>
+                        <a href={href} target="_blank" rel="noopener noreferrer">
+                          <SocialIcon /> {name}
+                        </a>
                       </Menu.Item>
                     ))}
                   </Menu.Content>
