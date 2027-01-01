@@ -1,9 +1,10 @@
 "use client"
 
-import { Box, Container, Flex, HStack, Link, Text } from "@chakra-ui/react"
+import { Box, Container, Flex, HStack, IconButton, Link, Menu, Portal, Text } from "@chakra-ui/react"
 import { motion, useScroll, useTransform } from "framer-motion"
 import NextLink from "next/link"
 import { useEffect, useState } from "react"
+import { LuMenu } from "react-icons/lu"
 
 export const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false)
@@ -29,10 +30,10 @@ export const Navbar = () => {
 
   const navLinks = [
     { name: "Home", href: "/" },
-    { name: "About", href: "#about" },
-    { name: "Projects", href: "#projects" },
-    { name: "Experience", href: "#experience" },
-    { name: "Contact", href: "#contact" },
+    { name: "About", href: "/#about" },
+    { name: "Projects", href: "/#projects" },
+    { name: "Experience", href: "/#experience" },
+    { name: "Contact", href: "/#contact" },
   ]
 
   return (
@@ -91,30 +92,57 @@ export const Navbar = () => {
 
           </HStack>
 
-
-
-          <a
-            href="/resume.pdf"
-            download="Sudeep_Resume.pdf"
-            style={{ textDecoration: "none" }}
-          >
-            <Box
-              px={4}
-              py={1.5}
-              borderRadius="sm"
-              border="1px solid"
-              borderColor="brand"
-              color="brand"
-              fontSize="xs"
-              fontWeight="bold"
-              fontFamily="mono"
-              cursor="pointer"
-              _hover={{ bg: "brand/10" }}
-              transition="all 0.2s"
+          <HStack gap={3}>
+            <a
+              href="/resume.pdf"
+              download="Sudeep_Resume.pdf"
+              style={{ textDecoration: "none" }}
             >
-              RESUME
-            </Box>
-          </a>
+              <Box
+                px={4}
+                py={1.5}
+                borderRadius="sm"
+                border="1px solid"
+                borderColor="brand"
+                color="brand"
+                fontSize="xs"
+                fontWeight="bold"
+                fontFamily="mono"
+                cursor="pointer"
+                _hover={{ bg: "brand/10" }}
+                transition="all 0.2s"
+              >
+                RESUME
+              </Box>
+            </a>
+
+            <Menu.Root positioning={{ placement: "bottom-end" }}>
+              <Menu.Trigger asChild>
+                <IconButton
+                  display={{ base: "inline-flex", md: "none" }}
+                  aria-label="Open navigation menu"
+                  variant="ghost"
+                  color="white"
+                  boxSize="11"
+                  _hover={{ bg: "whiteAlpha.100" }}
+                  _expanded={{ bg: "whiteAlpha.100" }}
+                >
+                  <LuMenu />
+                </IconButton>
+              </Menu.Trigger>
+              <Portal>
+                <Menu.Positioner>
+                  <Menu.Content bg="background.subtle" minW="48">
+                    {navLinks.map((link) => (
+                      <Menu.Item key={link.name} value={link.name} minH="11" fontSize="md" asChild>
+                        <NextLink href={link.href}>{link.name}</NextLink>
+                      </Menu.Item>
+                    ))}
+                  </Menu.Content>
+                </Menu.Positioner>
+              </Portal>
+            </Menu.Root>
+          </HStack>
         </Flex>
       </Container>
     </Box>

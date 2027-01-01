@@ -5,8 +5,8 @@ A high-performance, futuristic portfolio website built with **Next.js 16**, **Ch
 ## 🚀 Key Features
 
 -   **Sticky Glass Navbar**: Translucent navigation with backdrop-blur and dynamic scroll transitions.
--   **Animated Hero**: Engaging typing effect for site-wide headlines with a technical blinking cursor.
--   **Bento Grid Showcase**: A modern grid layout for project displays featuring ambient glow hover effects.
+-   **Focused Hero**: Name, a typed line that alternates between two roles, a one-sentence summary and two clear actions.
+-   **Project Case Studies**: Featured projects show the problem, the build, the result and a small flow diagram; the rest are listed in compact rows.
 -   **Technical Skills Section**: Skill badges designed with a "Data Badge" style (Category | Skill) using Geist Mono.
 -   **Futuristic Contact Form**: Minimalist input fields with high-contrast focused states.
 -   **Dark/Light Mode**: Full support for theme switching via Chakra UI v3's `ColorModeProvider`.

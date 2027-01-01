@@ -2,7 +2,7 @@
 
 import { Box, Container, Heading, Text, VStack, SimpleGrid, Icon } from "@chakra-ui/react"
 import { motion } from "framer-motion"
-import { portfolioData } from "@/data/portfolio"
+import { portfolioData, yearsOfExperience } from "@/data/portfolio"
 import { LuTarget, LuAward, LuZap } from "react-icons/lu"
 
 const AboutFeature = ({ icon, title, description }: { icon: any, title: string, description: string }) => (
@@ -40,7 +40,7 @@ export const AboutSection = () => {
 
             <VStack align="flex-start" gap={4} pt={4}>
               <Text fontSize="sm" color="whiteAlpha.500" fontFamily="var(--font-geist-mono)">
-                LANGUAGES & EDUCATION
+                EDUCATION, LANGUAGES & CERTIFICATIONS
               </Text>
               <Text color="whiteAlpha.800">
                 <Text as="span" color="brand" fontWeight="bold">Education: </Text>
@@ -50,6 +50,14 @@ export const AboutSection = () => {
                 <Text as="span" color="brand" fontWeight="bold">Languages: </Text>
                 {portfolioData.languages.join(", ")}
               </Text>
+              <Box color="whiteAlpha.800">
+                <Text as="span" color="brand" fontWeight="bold">Certifications:</Text>
+                <Box as="ul" listStyleType="none" mt={2}>
+                  {portfolioData.certifications.map((certification) => (
+                    <Box as="li" key={certification} py={1}>{certification}</Box>
+                  ))}
+                </Box>
+              </Box>
             </VStack>
           </VStack>
 
@@ -67,7 +75,7 @@ export const AboutSection = () => {
             <AboutFeature
               icon={LuAward}
               title="Award Winning"
-              description="Awarded the Extra Mile Award at Valantic LCS for innovation and exceptional performance."
+              description="Extra Mile, Everyday Hero, High Flyer and Top Performer awards at Valantic LCS."
             />
             <Box
               p={6}
@@ -78,7 +86,7 @@ export const AboutSection = () => {
               justifyContent="center"
               color="background"
             >
-              <Text fontWeight="black" fontSize="4xl" lineHeight="1">{`${new Date().getFullYear() - 2022}+`}</Text>
+              <Text fontWeight="black" fontSize="4xl" lineHeight="1">{yearsOfExperience}+</Text>
               <Text fontWeight="bold" fontSize="sm" mt={2} letterSpacing="wider">YEARS OF EXPERIENCE</Text>
             </Box>
           </SimpleGrid>

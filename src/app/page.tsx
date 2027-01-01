@@ -2,7 +2,7 @@ import { Heading, Text, VStack, Container, Box } from "@chakra-ui/react";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { Footer } from "@/components/Footer";
-import { BentoGrid } from "@/components/BentoGrid";
+import { ProjectList } from "@/components/ProjectList";
 import { SkillsSection } from "@/components/SkillsSection";
 import { ContactSection } from "@/components/ContactSection";
 import { AboutSection } from "@/components/AboutSection";
@@ -67,10 +67,10 @@ export default function Home() {
                 / SELECTED WORKS
               </Text>
               <Heading as="h2" size="4xl" fontWeight="black" letterSpacing="tighter">
-                FEATURED <Text as="span" color="brand">PROJECTS</Text>
+                FEATURED PROJECTS
               </Heading>
             </VStack>
-            <BentoGrid />
+            <ProjectList />
 
             <ExperienceSection />
 

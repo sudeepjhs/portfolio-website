@@ -3,7 +3,7 @@
 import { Box, Container, Heading, Text, VStack } from "@chakra-ui/react"
 import { Navbar } from "@/components/Navbar"
 import { Footer } from "@/components/Footer"
-import { BentoGrid } from "@/components/BentoGrid"
+import { ProjectList } from "@/components/ProjectList"
 
 export default function ProjectsPage() {
   return (
@@ -31,7 +31,7 @@ export default function ProjectsPage() {
               </Text>
             </VStack>
 
-            <BentoGrid />
+            <ProjectList />
           </VStack>
         </Container>
       </Box>

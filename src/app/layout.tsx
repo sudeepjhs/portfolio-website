@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { yearsOfExperience } from "@/data/portfolio";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -38,22 +39,13 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://www.sudeepagarwal.dev/",
     title: "Sudeep Agarwal | Software Engineer & AI Integration Specialist",
-    description: "Portfolio of Sudeep Agarwal - Full-Stack Developer with 2+ years of experience building scalable applications and integrating GPT-4 into production workflows.",
+    description: `Portfolio of Sudeep Agarwal - Full-Stack Developer with ${yearsOfExperience}+ years of experience building scalable applications and integrating GPT-4 into production workflows.`,
     siteName: "Sudeep Agarwal Portfolio",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Sudeep Agarwal Portfolio",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Sudeep Agarwal | Software Engineer & AI Integration Specialist",
-    description: "Portfolio of Sudeep Agarwal - Full-Stack Developer with 2+ years of experience building scalable applications and integrating GPT-4.",
-    images: ["/og-image.png"],
+    description: `Portfolio of Sudeep Agarwal - Full-Stack Developer with ${yearsOfExperience}+ years of experience building scalable applications and integrating GPT-4.`,
   },
   robots: {
     index: true,

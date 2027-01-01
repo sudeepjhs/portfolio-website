@@ -1,7 +1,15 @@
 "use client"
 
-import { Box, Container, VStack, Heading, Text, SimpleGrid, Button, Input, Textarea, Stack } from "@chakra-ui/react"
-import { motion } from "framer-motion"
+import { Box, Container, VStack, Heading, Text, SimpleGrid, Button, Input, Link, Textarea } from "@chakra-ui/react"
+import { portfolioData } from "@/data/portfolio"
+
+const openEmail = (event: React.FormEvent<HTMLFormElement>) => {
+  event.preventDefault()
+  const form = new FormData(event.currentTarget)
+  const subject = encodeURIComponent(`Message from ${form.get("name")}`)
+  const body = encodeURIComponent(String(form.get("message")))
+  window.location.href = `mailto:${portfolioData.email}?subject=${subject}&body=${body}`
+}
 
 export const ContactSection = () => {
   return (
@@ -29,8 +37,10 @@ export const ContactSection = () => {
             </Text>
 
             <VStack align="flex-start" gap={2} pt={4}>
-              <Text fontSize="xs" color="whiteAlpha.400" fontFamily="var(--font-geist-mono)">DIRECT_CHANNEL</Text>
-              <Text fontSize="xl" fontWeight="bold">hello@sudeep.dev</Text>
+              <Text fontSize="sm" color="foreground.muted">Email</Text>
+              <Link href={`mailto:${portfolioData.email}`} fontSize={{ base: "lg", md: "xl" }} fontWeight="bold" color="white">
+                {portfolioData.email}
+              </Link>
             </VStack>
           </VStack>
 
@@ -55,53 +65,50 @@ export const ContactSection = () => {
               opacity="0.05"
             />
 
-            <VStack gap={6}>
-              <SimpleGrid columns={{ base: 1, md: 2 }} gap={6} w="full">
-                <VStack align="flex-start" gap={2}>
-                  <Text fontSize="10px" color="whiteAlpha.500" fontFamily="var(--font-geist-mono)">IDENTIFIER</Text>
+            <form onSubmit={openEmail}>
+              <VStack gap={6}>
+                <VStack align="flex-start" gap={2} w="full">
+                  <label htmlFor="contact-name">Your name</label>
                   <Input
-                    placeholder="Full Name"
+                    id="contact-name"
+                    name="name"
+                    autoComplete="name"
+                    required
                     bg="whiteAlpha.50"
                     border="1px solid"
-                    borderColor="whiteAlpha.200"
+                    borderColor="whiteAlpha.500"
                     _focus={{ borderColor: "brand" }}
                   />
                 </VStack>
-                <VStack align="flex-start" gap={2}>
-                  <Text fontSize="10px" color="whiteAlpha.500" fontFamily="var(--font-geist-mono)">PROTOCOL</Text>
-                  <Input
-                    placeholder="Email Address"
-                    bg="whiteAlpha.50"
-                    border="1px solid"
-                    borderColor="whiteAlpha.200"
-                    _focus={{ borderColor: "brand" }}
-                  />
-                </VStack>
-              </SimpleGrid>
 
-              <VStack align="flex-start" gap={2} w="full">
-                <Text fontSize="10px" color="whiteAlpha.500" fontFamily="var(--font-geist-mono)">PAYLOAD</Text>
-                <Textarea
-                  placeholder="Project Details"
-                  rows={6}
-                  bg="whiteAlpha.50"
-                  border="1px solid"
-                  borderColor="whiteAlpha.200"
-                  _focus={{ borderColor: "brand" }}
-                />
+                <VStack align="flex-start" gap={2} w="full">
+                  <label htmlFor="contact-message">Message</label>
+                  <Textarea
+                    id="contact-message"
+                    name="message"
+                    required
+                    maxLength={1500}
+                    rows={6}
+                    bg="whiteAlpha.50"
+                    border="1px solid"
+                    borderColor="whiteAlpha.500"
+                    _focus={{ borderColor: "brand" }}
+                  />
+                </VStack>
+
+                <Button
+                  type="submit"
+                  w="full"
+                  size="lg"
+                  bg="brand"
+                  color="background"
+                  fontWeight="black"
+                  _hover={{ bg: "brand.emphasis", boxShadow: "0 0 20px rgba(163, 230, 53, 0.3)" }}
+                >
+                  Open in my email app
+                </Button>
               </VStack>
-
-              <Button
-                w="full"
-                size="lg"
-                bg="brand"
-                color="background"
-                fontWeight="black"
-                _hover={{ bg: "brand.emphasis", boxShadow: "0 0 20px rgba(163, 230, 53, 0.3)" }}
-              >
-                TRANSMIT MESSAGE
-              </Button>
-            </VStack>
+            </form>
           </Box>
         </SimpleGrid>
       </Container>
