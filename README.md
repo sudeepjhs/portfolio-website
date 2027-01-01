@@ -6,6 +6,7 @@ A high-performance, futuristic portfolio website built with **Next.js 16**, **Ch
 
 -   **Sticky Glass Navbar**: Translucent navigation with backdrop-blur and dynamic scroll transitions.
 -   **Focused Hero**: Name, a typed line that alternates between two roles, a one-sentence summary and two clear actions.
+-   **Signal Grid**: The hero background is a dot grid with moving signals that reacts to the pointer, clicks and taps. Motion stops when the visitor prefers reduced motion.
 -   **Project Case Studies**: Featured projects show the problem, the build, the result and a small flow diagram; the rest are listed in compact rows.
 -   **Technical Skills Section**: Skill badges designed with a "Data Badge" style (Category | Skill) using Geist Mono.
 -   **Futuristic Contact Form**: Minimalist input fields with high-contrast focused states.

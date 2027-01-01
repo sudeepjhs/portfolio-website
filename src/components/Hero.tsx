@@ -1,10 +1,14 @@
 import { Button, Box, Container, Heading, Stack, Text } from "@chakra-ui/react"
 import { RoleTyper } from "@/components/RoleTyper"
+import { SignalField } from "@/components/SignalField"
 import { portfolioData } from "@/data/portfolio"
 
+const [firstName, lastName] = portfolioData.name.split(" ")
+
 export const Hero = () => (
-  <Box as="section" pt={{ base: "32", md: "48" }} pb={{ base: "16", md: "24" }}>
-    <Container maxW="7xl" className="enter">
+  <Box as="section" pt={{ base: "32", md: "48" }} pb={{ base: "16", md: "24" }} position="relative">
+    <SignalField />
+    <Container maxW="7xl" className="enter" position="relative">
       <Heading
         as="h1"
         fontSize="clamp(3rem, 11vw, 9rem)"
@@ -12,7 +16,8 @@ export const Hero = () => (
         lineHeight="0.95"
         letterSpacing="-0.045em"
       >
-        {portfolioData.name}
+        <Box as="span" className="float">{firstName}</Box>{" "}
+        <Box as="span" className="float" color="brand">{lastName}</Box>
       </Heading>
       <RoleTyper />
       <Text

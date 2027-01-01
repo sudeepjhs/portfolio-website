@@ -1,5 +1,6 @@
 import { Box, Flex, Grid, Heading, Link, Text, VStack } from "@chakra-ui/react"
 import { LuArrowUpRight } from "react-icons/lu"
+import { Flow } from "@/components/Flow"
 import { portfolioData, type Project } from "@/data/portfolio"
 
 const ProjectLink = ({ title, link }: { title: string; link: NonNullable<Project["link"]> }) => (
@@ -27,48 +28,10 @@ const Tags = ({ tags }: { tags: string[] }) => (
   </Flex>
 )
 
-const Flow = ({ steps }: { steps: string[] }) => (
-  <Flex as="ol" listStyleType="none" direction={{ base: "column", md: "row" }} w="full" aria-label="How it works">
-    {steps.map((step, idx) => (
-      <Flex
-        as="li"
-        key={step}
-        direction={{ base: "column", md: "row" }}
-        align="center"
-        flex={{ md: idx === 0 ? "0 1 auto" : "1 1 auto" }}
-      >
-        {idx > 0 && (
-          <Box
-            aria-hidden
-            bg="whiteAlpha.500"
-            w={{ base: "1px", md: "auto" }}
-            h={{ base: 5, md: "1px" }}
-            minW={{ md: 4 }}
-            flex={{ md: 1 }}
-          />
-        )}
-        <Text
-          w={{ base: "full", md: "auto" }}
-          px={4}
-          py={3}
-          textAlign="center"
-          fontSize="sm"
-          fontWeight="medium"
-          bg="background.subtle"
-          border="1px solid"
-          borderColor="whiteAlpha.300"
-          borderRadius="md"
-        >
-          {step}
-        </Text>
-      </Flex>
-    ))}
-  </Flex>
-)
-
 const CaseStudy = ({ title, tags, link, study }: Project & { study: NonNullable<Project["caseStudy"]> }) => (
   <Grid
     as="article"
+    data-glow="row"
     templateColumns={{ base: "minmax(0, 1fr)", lg: "minmax(0, 1fr) minmax(0, 2fr)" }}
     gap={{ base: 6, lg: 12 }}
     py={{ base: 12, md: 16 }}
@@ -106,6 +69,7 @@ const CaseStudy = ({ title, tags, link, study }: Project & { study: NonNullable<
 const ProjectRow = (project: Project) => (
   <Grid
     as="li"
+    data-glow="row"
     templateColumns={{ base: "minmax(0, 1fr)", lg: "minmax(0, 1fr) minmax(0, 2fr)" }}
     columnGap={12}
     rowGap={3}

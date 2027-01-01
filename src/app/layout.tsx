@@ -60,6 +60,7 @@ export const metadata: Metadata = {
   },
 };
 
+import { PointerGlow } from "@/components/PointerGlow";
 import { Provider } from "@/components/ui/provider";
 
 export default function RootLayout({
@@ -77,6 +78,7 @@ export default function RootLayout({
         <Provider>
           {children}
         </Provider>
+        <PointerGlow />
       </body>
     </html>
   );
